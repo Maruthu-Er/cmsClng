@@ -1,0 +1,130 @@
+.capacity-bar-ui {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.capacity-bar-ui__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.capacity-bar-ui__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.capacity-bar-ui__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.capacity-bar-ui__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill, 9999px);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.capacity-bar-ui__status--normal {
+  color: var(--accent-indigo);
+  background-color: var(--accent-indigo-soft);
+}
+
+.capacity-bar-ui__status--warning {
+  color: var(--amber-text);
+  background-color: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+}
+
+.capacity-bar-ui__status--critical {
+  color: var(--rose-text);
+  background-color: var(--rose-bg);
+  border: 1px solid var(--rose-border);
+}
+
+.capacity-bar-ui__numbers {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.capacity-bar-ui__counts {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.capacity-bar-ui__counts strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.capacity-bar-ui__sep {
+  margin: 0 3px;
+  color: var(--text-muted);
+}
+
+.capacity-bar-ui__pct {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.capacity-bar-ui__pct--normal {
+  color: var(--accent-indigo);
+}
+
+.capacity-bar-ui__pct--warning {
+  color: var(--amber-text);
+}
+
+.capacity-bar-ui__pct--critical {
+  color: var(--rose-text);
+}
+
+.capacity-bar-ui__track {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--hatch-pattern);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.capacity-bar-ui--sm .capacity-bar-ui__track {
+  height: 10px;
+}
+
+.capacity-bar-ui--lg .capacity-bar-ui__track {
+  height: 18px;
+}
+
+.capacity-bar-ui__fill {
+  height: 100%;
+  border-radius: var(--radius-pill, 9999px);
+  transition:
+    width 480ms var(--ease-out-expo),
+    background 240ms ease;
+}
+
+.capacity-bar-ui__fill--normal {
+  background: linear-gradient(90deg, #5B6CF9 0%, #7C8BFF 100%);
+}
+
+.capacity-bar-ui__fill--warning {
+  background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+}
+
+.capacity-bar-ui__fill--critical {
+  background: var(--accent-coral-gradient);
+}

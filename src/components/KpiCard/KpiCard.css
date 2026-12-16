@@ -1,0 +1,122 @@
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+.kpi-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kpi-card__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.kpi-card__icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md, 12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--accent-indigo-soft);
+  color: var(--accent-indigo);
+}
+
+.kpi-card__metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kpi-card__value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-card__unit {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kpi-card__footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kpi-card__trend--neutral {
+  color: var(--text-secondary);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.kpi-card__delta-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.kpi-card__loading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+/* Coral Gradient Variant */
+.kpi-card--coral {
+  background: var(--accent-coral-gradient);
+  color: var(--text-inverse);
+  border-color: transparent;
+  box-shadow: var(--shadow-coral);
+}
+
+.kpi-card--coral .kpi-card__title {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.kpi-card--coral .kpi-card__icon-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-inverse);
+}
+
+.kpi-card--coral .kpi-card__value {
+  color: var(--text-inverse);
+}
+
+.kpi-card--coral .kpi-card__unit {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.kpi-card--coral .kpi-card__delta-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.kpi-card--coral .kpi-card__trend {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-inverse);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+@media (max-width: 640px) {
+  .kpi-card__value {
+    font-size: 1.65rem;
+  }
+}

@@ -1,0 +1,370 @@
+.appshell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Topbar container holding 3 separate floating pill groups */
+.appshell-topbar {
+  position: sticky;
+  top: 14px;
+  z-index: 40;
+  margin: 14px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.appshell-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Group 1: Separate Brand Pill */
+.appshell-brand-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px 6px 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+}
+
+.appshell-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+}
+
+.appshell-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-coral-gradient);
+  color: var(--text-inverse);
+  flex-shrink: 0;
+}
+
+.appshell-brand-name {
+  white-space: nowrap;
+}
+
+/* Group 2: Separate Navigation Pill */
+.appshell-pill-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+}
+
+.appshell-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.appshell-pill-link:hover {
+  color: var(--text-primary);
+}
+
+.appshell-pill-link--active {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+}
+
+.appshell-pill-link--active:hover {
+  color: var(--ink-fg);
+}
+
+/* Group 3: Separate Right Actions Pill */
+.appshell-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 5px 6px 5px 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+  flex-wrap: wrap;
+}
+
+.appshell-site-slot {
+  display: inline-flex;
+  align-items: center;
+}
+
+.appshell-icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.appshell-icon-btn:hover {
+  color: var(--text-primary);
+  background: var(--hover-bg);
+  transform: translateY(-1px);
+}
+
+.appshell-live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.appshell-live-chip--on {
+  color: var(--accent-coral-start);
+  background: var(--accent-coral-soft);
+}
+
+.appshell-live-chip--wait {
+  color: var(--amber-text);
+  background: var(--amber-bg);
+}
+
+.appshell-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.appshell-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-coral-gradient);
+  color: var(--text-inverse);
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* User Profile + Logout */
+.appshell-profile {
+  position: relative;
+}
+
+.appshell-profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px 2px 2px;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-fast);
+}
+
+.appshell-profile-trigger:hover {
+  background: var(--bg-surface-muted);
+}
+
+.appshell-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-coral-gradient);
+  color: var(--text-inverse);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.appshell-profile-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.appshell-profile-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appshell-profile-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appshell-logout-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.appshell-logout-btn:hover {
+  background: var(--rose-bg);
+  color: var(--rose-text);
+}
+
+.appshell-profile-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 220px;
+  padding: 8px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  z-index: 60;
+}
+
+.appshell-profile-info {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.appshell-profile-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.appshell-profile-email {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appshell-menu-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 6px 4px;
+}
+
+.appshell-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.appshell-menu-item:hover {
+  background: var(--bg-surface-muted);
+  color: var(--text-primary);
+}
+
+.appshell-menu-item--danger:hover {
+  background: var(--rose-bg);
+  color: var(--rose-text);
+}
+
+/* Full-Screen Main Content Area (no sidebar offset) */
+.appshell-main {
+  flex: 1;
+  width: 100%;
+  padding: 20px 24px 36px;
+  min-width: 0;
+}
+
+.appshell-content {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 960px) {
+  .appshell-profile-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .appshell-topbar {
+    margin: 10px 12px 0;
+    gap: 10px;
+  }
+
+  .appshell-actions {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 24px;
+  }
+
+  .appshell-live-chip {
+    display: none;
+  }
+
+  .appshell-main {
+    padding: 14px 12px 28px;
+  }
+}
