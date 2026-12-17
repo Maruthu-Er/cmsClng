@@ -118,7 +118,7 @@
 }
 
 .capacity-bar-ui__fill--normal {
-  background: linear-gradient(90deg, #5B6CF9 0%, #7C8BFF 100%);
+  background: linear-gradient(90deg, #f5a524 0%, #ff5a36 100%);
 }
 
 .capacity-bar-ui__fill--warning {

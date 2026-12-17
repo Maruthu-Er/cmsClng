@@ -1,15 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Activity, Eye, EyeOff, Sun, Moon, Sparkles } from 'lucide-react';
+import { Activity, Eye, EyeOff, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
 import './Login.css';
-
-const DEMO_ACCOUNTS = [
-  { label: 'Operations Demo', email: 'test@test.com', password: '1234567890' },
-  { label: 'Analyst Demo', email: 'dummy@example.com', password: '1234567890' },
-];
 
 export function Login() {
   const navigate = useNavigate();
@@ -27,12 +22,6 @@ export function Login() {
       navigate('/overview', { replace: true });
     }
   }, [isAuthenticated, navigate]);
-
-  const handleQuickFill = (account) => {
-    setEmail(account.email);
-    setPw(account.password);
-    setErr('');
-  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -176,30 +165,6 @@ export function Login() {
         <button type="submit" className="btn-primary" disabled={busy}>
           {busy ? <span className="spin" aria-label="Signing in" /> : 'Sign in'}
         </button>
-
-        {/* <div className="login-demo">
-          <div className="login-demo-head">
-            <Sparkles size={13} aria-hidden="true" />
-            <span>Quick-fill demo accounts</span>
-          </div>
-          <div className="login-demo-pills">
-            {DEMO_ACCOUNTS.map((account) => {
-              const active = email === account.email && pw === account.password;
-              return (
-                <button
-                  key={account.email}
-                  type="button"
-                  className={`login-demo-pill ${active ? 'active' : ''}`}
-                  onClick={() => handleQuickFill(account)}
-                  disabled={busy}
-                >
-                  <span className="login-demo-email">{account.email}</span>
-                  <span className="login-demo-role">{account.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div> */}
       </motion.form>
     </div>
   );

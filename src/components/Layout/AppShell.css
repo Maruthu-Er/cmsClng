@@ -354,10 +354,21 @@
     gap: 10px;
   }
 
+  .appshell-topbar-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .appshell-pill-link {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
   .appshell-actions {
     width: 100%;
     justify-content: space-between;
     border-radius: 24px;
+    flex-wrap: nowrap;
   }
 
   .appshell-live-chip {
@@ -366,5 +377,20 @@
 
   .appshell-main {
     padding: 14px 12px 28px;
+  }
+}
+
+@media (max-width: 440px) {
+  .appshell-brand-name {
+    display: none;
+  }
+
+  .appshell-brand-group {
+    padding: 5px;
+  }
+
+  .appshell-actions {
+    gap: 6px;
+    padding: 5px 6px;
   }
 }

@@ -583,7 +583,17 @@
 
 @media (max-width: 767px) {
   .crowd-entries__top {
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .crowd-entries__date-pills {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .crowd-entries__date-pills .crowd-entries__pill {
+    flex: 1;
+    text-align: center;
   }
 
   .crowd-entries__search-wrap {
@@ -656,5 +666,15 @@
 
   .crowd-entries__page-controls {
     justify-content: space-between;
+  }
+
+  .crowd-entries__page-buttons {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 440px) {
+  .crowd-entries__mobile-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

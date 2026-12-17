@@ -11,12 +11,10 @@ const ThemeContext = createContext({
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light';
   try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    window.localStorage.removeItem(THEME_STORAGE_KEY);
+    const stored = window.sessionStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') {
       return stored;
-    }
-    if (typeof window.matchMedia === 'function') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
   } catch {
     // Ignore storage access errors
@@ -30,7 +28,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+      window.sessionStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
       // Ignore storage access errors
     }

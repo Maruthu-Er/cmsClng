@@ -29,7 +29,7 @@ export function AppShell({
   navItems = DEFAULT_NAV_ITEMS,
   alertCount = 0,
   onAlertClick,
-  user = { name: 'Operations', email: 'test@test.com' },
+  user = null,
   onLogout,
   siteSelector = null,
   connected = null,
